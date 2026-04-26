@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepFake Guardian Pro | Advanced Detection System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- Canvas for premium particle effects -->
+    <canvas id="bgCanvas"></canvas>
+    
+    <!-- Floating orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- ========== HEADER ========== -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-logo">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">DeepFake<span class="text-grad">Guardian</span></span>
+                    <span class="brand-tag">Hybrid CNN-ResNet</span>
+                </div>
+            </div>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="#" class="nav-link active" data-target="home" onclick="switchPage('home')">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="#" class="nav-link" data-target="image" onclick="switchPage('image')">
+                    <i class="fas fa-image"></i> Image Detection
+                </a>
+                <a href="#" class="nav-link" data-target="video" onclick="switchPage('video')">
+                    <i class="fas fa-video"></i> Video Detection
+                </a>
+                <a href="#" class="nav-link" data-target="settings" onclick="switchPage('settings')">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+            </nav>
+
+            <div class="header-right">
+                <button class="icon-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+                <button class="icon-btn hamburger" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main-area">
+        
+        <!-- HOME PAGE -->
+        <div class="page active" id="page-home">
+            <div class="home-container">
+                <div class="home-content">
+                    <div class="status-badge">
+                        <span class="live-dot"></span>
+                        <span>System Active & Online</span>
+                    </div>
+                    
+                    <h1 class="main-heading">
+                        Advanced <span class="text-grad">DeepFake</span><br>Detection Platform
+                    </h1>
+                    
+                    <p class="main-desc">
+                        Enterprise-grade detection system powered by hybrid CNN and ResNet-50 
+                        architecture. Identify manipulated media with laboratory precision.
+                    </p>
+                    
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="switchPage('image')">
+                            <i class="fas fa-image"></i> Analyze Image
+                            <span class="btn-shine"></span>
+                        </button>
+                        <button class="btn-outline" onclick="switchPage('video')">
+                            <i class="fas fa-video"></i> Analyze Video
+                            <span class="btn-shine"></span>
+                        </button>
+                    </div>
+                    
+                    <div class="metrics-panel">
+                        <div class="metric">
+                            <div class="metric-ring">
+                                <svg viewBox="0 0 120 120">
+                                    <circle cx="60" cy="60" r="52" class="ring-track"/>
+                                    <circle cx="60" cy="60" r="52" class="ring-progress" id="ring1"/>
+                                </svg>
+                                <span class="ring-number">99.7%</span>
+                            </div>
+                            <span class="metric-label">Accuracy</span>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-ring">
+                                <svg viewBox="0 0 120 120">
+                                    <circle cx="60" cy="60" r="52" class="ring-track"/>
+                                    <circle cx="60" cy="60" r="52" class="ring-progress" id="ring2"/>
+                                </svg>
+                                <span class="ring-number">0.3s</span>
+                            </div>
+                            <span class="metric-label">Processing</span>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-ring">
+                                <svg viewBox="0 0 120 120">
+                                    <circle cx="60" cy="60" r="52" class="ring-track"/>
+                                    <circle cx="60" cy="60" r="52" class="ring-progress" id="ring3"/>
+                                </svg>
+                                <span class="ring-number">97.5%</span>
+                            </div>
+                            <span class="metric-label">Precision</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="home-visual">
+                    <div class="scanner-window">
+                        <div class="scanner-frame">
+                            <div class="scanner-corner corner-tl"></div>
+                            <div class="scanner-corner corner-tr"></div>
+                            <div class="scanner-corner corner-bl"></div>
+                            <div class="scanner-corner corner-br"></div>
+                            <div class="scanner-scan-line"></div>
+                            <div class="scanner-grid"></div>
+                            <div class="scanner-face">
+                                <i class="fas fa-user-secret"></i>
+                            </div>
+                        </div>
+                        <div class="scanner-pulse"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- IMAGE DETECTION PAGE -->
+        <div class="page" id="page-image">
+            <div class="detection-container">
+                <h2 class="page-title">Image <span class="text-grad">Analysis</span></h2>
+                <p class="page-desc">Upload an image for deepfake detection and manipulation analysis</p>
+                
+                <div class="upload-zone" id="imgDropZone">
+                    <input type="file" id="imgFileInput" hidden accept="image/*" onchange="handleImageUpload(event)">
+                    <div class="upload-content" onclick="document.getElementById('imgFileInput').click()">
+                        <div class="upload-icon-wrapper">
+                            <i class="fas fa-cloud-upload-alt upload-icon-float"></i>
+                        </div>
+                        <h3>Drop Image Here or Click to Browse</h3>
+                        <p>Supports JPG, PNG, WEBP, JPEG formats</p>
+                    </div>
+                    <div class="upload-border-glow"></div>
+                </div>
+                
+                <div class="preview-card" id="imgPreviewCard" style="display:none;">
+                    <div class="preview-header">
+                        <span>Preview</span>
+                        <button class="close-btn" onclick="resetImage()"><i class="fas fa-times"></i></button>
+                    </div>
+                    <img id="imgPreviewSrc" src="" alt="Preview">
+                    <div class="preview-info">
+                        <span id="imgName"></span>
+                        <span id="imgSize"></span>
+                    </div>
+                    <button class="btn-primary analyze-btn" onclick="startImageAnalysis()">
+                        <i class="fas fa-microscope"></i> Start Analysis
+                    </button>
+                </div>
+                
+                <div class="result-card" id="imgResultCard" style="display:none;">
+                    <!-- Results injected by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- VIDEO DETECTION PAGE -->
+        <div class="page" id="page-video">
+            <div class="detection-container">
+                <h2 class="page-title">Video <span class="text-grad">Analysis</span></h2>
+                <p class="page-desc">Upload a video for comprehensive forgery detection</p>
+                
+                <div class="upload-zone" id="vidDropZone">
+                    <input type="file" id="vidFileInput" hidden accept="video/*" onchange="handleVideoUpload(event)">
+                    <div class="upload-content" onclick="document.getElementById('vidFileInput').click()">
+                        <div class="upload-icon-wrapper">
+                            <i class="fas fa-cloud-upload-alt upload-icon-float"></i>
+                        </div>
+                        <h3>Drop Video Here or Click to Browse</h3>
+                        <p>Supports MP4, AVI, MOV, MKV formats</p>
+                    </div>
+                    <div class="upload-border-glow"></div>
+                </div>
+                
+                <div class="preview-card" id="vidPreviewCard" style="display:none;">
+                    <div class="preview-header">
+                        <span>Preview</span>
+                        <button class="close-btn" onclick="resetVideo()"><i class="fas fa-times"></i></button>
+                    </div>
+                    <video id="vidPreviewSrc" controls></video>
+                    <div class="preview-info">
+                        <span id="vidName"></span>
+                        <span id="vidSize"></span>
+                    </div>
+                    <button class="btn-primary analyze-btn" onclick="startVideoAnalysis()">
+                        <i class="fas fa-microscope"></i> Start Analysis
+                    </button>
+                </div>
+                
+                <div class="result-card" id="vidResultCard" style="display:none;">
+                    <!-- Results injected by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- SETTINGS PAGE -->
+        <div class="page" id="page-settings">
+            <div class="settings-container">
+                <h2 class="page-title"><span class="text-grad">Settings</span></h2>
+                
+                <div class="settings-grid">
+                    <div class="setting-card">
+                        <h3><i class="fas fa-paint-brush"></i> Appearance</h3>
+                        <div class="setting-item">
+                            <span>Dark Mode</span>
+                            <label class="toggle">
+                                <input type="checkbox" id="darkToggle" onchange="toggleTheme()" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <span>Animations</span>
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-card">
+                        <h3><i class="fas fa-sliders"></i> Detection</h3>
+                        <div class="setting-item">
+                            <span>Sensitivity Level</span>
+                            <select class="custom-select">
+                                <option>Conservative</option>
+                                <option selected>Balanced</option>
+                                <option>Aggressive</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <span>Analysis Depth</span>
+                            <select class="custom-select">
+                                <option>Quick Scan</option>
+                                <option selected>Standard</option>
+                                <option>Deep Scan</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-card">
+                        <h3><i class="fas fa-shield-halved"></i> Model Configuration</h3>
+                        <div class="model-info-text">
+                            <p><strong>Architecture:</strong> Hybrid CNN + ResNet-50</p>
+                            <p><strong>Input Resolution:</strong> 224 × 224 px</p>
+                            <p><strong>Framework:</strong> TensorFlow 2.13</p>
+                            <p><strong>Model Version:</strong> v3.2.1</p>
+                            <p><strong>Internet Database:</strong> Connected</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4><i class="fas fa-shield-halved"></i> DeepFake Guardian</h4>
+                    <p>Enterprise-grade deepfake detection powered by hybrid CNN-ResNet architecture.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#" onclick="switchPage('home')">Home</a></li>
+                        <li><a href="#" onclick="switchPage('image')">Image Detection</a></li>
+                        <li><a href="#" onclick="switchPage('video')">Video Detection</a></li>
+                        <li><a href="#" onclick="switchPage('settings')">Settings</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Technical Documentation</a></li>
+                        <li><a href="#">Research Paper</a></li>
+                        <li><a href="#">API Reference</a></li>
+                        <li><a href="#">Support Center</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> labs@deepfakeguardian.com</li>
+                        <li><i class="fas fa-globe"></i> www.deepfakeguardian.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Innovation Lab, USA</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 DeepFake Guardian Pro. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Download Report Modal -->
+    <div class="modal-overlay" id="reportModal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3><i class="fas fa-file-contract"></i> Download Analysis Report</h3>
+                <button onclick="closeModal()"><i class="fas fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="report-preview">
+                    <i class="fas fa-file-pdf report-icon"></i>
+                    <h4>Analysis Report Ready</h4>
+                    <p>Complete forensic report including all metrics and detection details.</p>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-primary" onclick="downloadReport()">
+                        <i class="fas fa-download"></i> Download PDF
+                    </button>
+                    <button class="btn-outline" onclick="closeModal()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
